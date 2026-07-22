@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriCI - Espace Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🌿 NutriCI - Admin</h1>
+    <nav><a href="index.html">← Retour au catalogue</a></nav>
+</header>
+
+<div class="form-box" style="max-width: 500px;">
+    <h2>Nouveau Produit</h2>
+    <form id="addProductForm">
+        <div class="form-group">
+            <label>Nom du produit :</label>
+            <input type="text" id="nom" placeholder="ex: Vitamine C 1000mg" required>
+        </div>
+        <div class="form-group">
+            <label>Prix (FCFA) :</label>
+            <input type="number" id="prix" placeholder="5000" required>
+        </div>
+        <div class="form-group">
+            <label>Quantité en stock :</label>
+            <input type="number" id="stock" placeholder="20" required>
+        </div>
+        <div class="form-group">
+            <label>Description :</label>
+            <textarea id="description" rows="3" placeholder="Description courte..."></textarea>
+        </div>
+        <button type="submit" class="btn">Ajouter au catalogue</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById('addProductForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const produit = {
+            nom: document.getElementById('nom').value,
+            prix: document.getElementById('prix').value,
+            stock: document.getElementById('stock').value,
+            description: document.getElementById('description').value
+        };
+
+        fetch('/api/admin/produits', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(produit)
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                alert('✅ Produit ajouté avec succès !');
+                window.location.href = 'index.html';
+            }
+        });
+    });
+</script>
+</body>
+</html>

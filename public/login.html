@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriCI - Connexion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🌿 NutriCI</h1>
+    <nav><a href="index.html">← Retour à l'accueil</a></nav>
+</header>
+
+<div class="form-box">
+    <h2>Bienvenue sur NutriCI</h2>
+    <form id="loginForm">
+        <div class="form-group">
+            <label>Adresse e-mail :</label>
+            <input type="email" id="email" required placeholder="jean@gmail.com">
+        </div>
+        <div class="form-group">
+            <label>Mot de passe :</label>
+            <input type="password" id="password" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn">Se connecter</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                email: document.getElementById('email').value,
+                mot_de_passe: document.getElementById('password').value
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                localStorage.setItem('user', JSON.stringify(data.user));
+                window.location.href = 'index.html';
+            } else {
+                alert('❌ ' + data.message);
+            }
+        });
+    });
+</script>
+</body>
+</html>
